@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens when you delete a file</title>
+  <meta name="description" content="A playground where you delete photos, save new ones over them and try to get them back, while you watch the folder, the file table and the drive.">
+  <meta property="og:title" content="What happens when you delete a file">
+  <meta property="og:description" content="Delete a photo and try to get it back, while you watch the drive.">
+  <meta name="theme-color" content="#1d3fd0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3fd0'/%3E%3Cpath d='M7 7h8v8H7zM17 17h8v8h-8z' fill='%23ffcf24'/%3E%3Cpath d='M17 7h8v8h-8zM7 17h8v8H7z' fill='%23dbe3ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-page="playground">
+  <a class="skip" href="#main">Skip to the playground</a>
+  <div class="loader" role="status">Loading the drive<i aria-hidden="true"></i></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header class="top">
+    <fieldset class="views" id="views">
+      <legend>What to look at</legend>
+      <div class="drive">
+        <label><input type="radio" name="view" value="drive" checked><span>Drive</span></label>
+        <div class="type" id="type" role="radiogroup" aria-label="Type of drive">
+          <label data-name="Hard disk drive"><input type="radio" name="type" value="disk" aria-label="Hard disk drive" checked><span>HDD</span></label>
+          <label data-name="Solid state drive"><input type="radio" name="type" value="ssd" aria-label="Solid state drive"><span>SSD</span></label>
+        </div>
+      </div>
+      <label><input type="radio" name="view" value="files"><span>Interact</span></label>
+      <svg class="nudge" id="nudge" viewBox="0 0 34 16" aria-hidden="true"><path d="M33 8H2M8.5 1.5 2 8l6.5 6.5"/></svg>
+    </fieldset>
+    <a class="home" href="#playground">Back to the playground</a>
+    <button class="text-button" id="ideas-button" popovertarget="ideas"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Ideas</button>
+    <button class="text-button" id="options-button" popovertarget="options"><i class="knobs" aria-hidden="true"></i>Options</button>
+    <button class="text-button" id="menu-button" popovertarget="menu"><i class="bars" aria-hidden="true"></i>Menu</button>
+  </header>
+  <nav class="sheet" id="menu" popover aria-label="Pages">
+    <a href="#playground">Playground</a>
+    <a href="#erase">Erase for good</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <section class="sheet" id="ideas" popover aria-label="Ideas to try">
+    <p>Try these in any order. Each one ticks itself off when you find the answer.</p>
+    <ul></ul>
+  </section>
+  <div class="sheet" id="options" popover role="group" aria-label="Options">
+    <label class="pull"><span>Space between layers</span><input type="range" id="gap" min="0.12" max="1.25" step="0.01" value="1"></label>
+    <div class="quiet">
+      <button class="text-button" id="motion">Pause motion</button>
+      <button class="text-button" id="restart">Start over</button>
+    </div>
+  </div>
+  <main id="main" tabindex="-1"></main>
+  <div class="guide" id="guide" aria-hidden="true"></div>
+  <p class="toast" id="toast" role="status"></p>
+  <noscript><p class="noscript">This playground needs JavaScript to run its example drive.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
