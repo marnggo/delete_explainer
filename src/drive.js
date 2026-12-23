@@ -63,7 +63,6 @@ function initial(stored, type) {
 export class Drive {
   constructor(stored, type = 'disk') {
     this.stored = stored;
-    this.past = [];
     this.state = initial(stored, type);
   }
 
@@ -80,9 +79,7 @@ export class Drive {
   readable(id) { return this.read(id).filter((d, i) => d?.id === id && d.piece === i).length; }
 
   #act(label, change) {
-    const before = structuredClone(this.state);
     const result = change(this.state);
-    this.past.push(before);
     this.state.history.unshift(label);
     return result;
   }
@@ -100,7 +97,7 @@ export class Drive {
     });
   }
 
-  /** A solid state drive wipes the squares it was told are free. This is the drive's work, so it is not an undo step. */
+  /** A solid state drive wipes the squares it was told are free. */
   clearFreed() {
     const wiped = this.state.uncleared.filter((q) => !this.state.squares[q].owner);
     wiped.forEach((q) => { this.state.squares[q].data = null; });
@@ -162,22 +159,14 @@ export class Drive {
     return { pieces, count };
   }
 
-  /** Put the same files on the other type of drive. Earlier steps move too, so undo never swaps the drive back. */
+  /** Put the same files on the other type of drive. */
   setType(type) {
-    for (const s of [...this.past, this.state]) {
-      s.type = type;
-      s.uncleared = type === 'ssd' ? s.squares.flatMap((q, i) => (q.data && !q.owner ? [i] : [])) : [];
-    }
-  }
-
-  undo() {
-    if (!this.past.length) return false;
-    this.state = this.past.pop();
-    return true;
+    const s = this.state;
+    s.type = type;
+    s.uncleared = type === 'ssd' ? s.squares.flatMap((q, i) => (q.data && !q.owner ? [i] : [])) : [];
   }
 
   reset(type = this.type) {
-    this.past = [];
     this.state = initial(this.stored, type);
   }
 }

@@ -153,6 +153,10 @@ body:not([data-page='playground'][data-view='drive']) .pull { display: none; }
 /* Photos are chosen in the picture. This list only shows for the keyboard, or when there is no picture. */
 .pick { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin-bottom: 26px; font-weight: 700; }
 body:not(.no-scene) .pick:not(:focus-within) { position: absolute; clip-path: inset(50%); pointer-events: none; }
+/* A mouse drags photos into the trash can, so this button only shows for touch, the keyboard, or when there is no picture. */
+@media (min-width: 861px) and (hover: hover) {
+  body:not(.no-scene) [data-action='delete']:not(:focus-visible) { position: absolute; clip-path: inset(50%); pointer-events: none; }
+}
 .pick select { min-width: 0; min-height: 44px; padding: 0 10px; border-radius: 5px; border: 1px solid rgb(255 255 255 / .6); background: var(--deep); font-weight: 400; }
 .pieces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 4px; height: 100%; max-height: 176px; background: var(--yellow); aspect-ratio: 4 / 3; border-radius: 3px; }
 .pieces i { background-color: var(--pale); background-size: 400% 300%; }

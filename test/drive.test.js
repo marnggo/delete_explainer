@@ -70,18 +70,11 @@ test('a full drive refuses a photo and changes nothing', () => {
   assert.deepEqual(d.state, before);
 });
 
-test('undo walks back every step', () => {
-  const d = fresh(); const start = structuredClone(d.state);
-  d.delete('coast'); d.save('puppy', 60); d.recover('coast');
-  while (d.undo());
-  assert.deepEqual(d.state, start);
-});
-
-test('changing the type of drive keeps the files, and undo keeps the new type', () => {
+test('changing the type of drive keeps the files', () => {
   const d = freed(); d.setType('ssd'); sound(d);
   assert.equal(d.readable('coast'), 12);
   assert.equal(d.clearFreed().length, 12);
-  d.undo(); assert.equal(d.type, 'ssd'); assert.equal(d.status('coast'), 'saved'); assert.equal(d.readable('coast'), 12); sound(d);
+  d.reset(); assert.equal(d.type, 'ssd'); assert.equal(d.status('coast'), 'saved'); assert.equal(d.readable('coast'), 12); sound(d);
   d.setType('disk'); d.delete('coast'); assert.equal(d.clearFreed().length, 0); assert.equal(d.readable('coast'), 12);
 });
 
@@ -99,7 +92,7 @@ test('two thousand random steps never corrupt the drive', () => {
     const d = fresh(type); const all = [...STORED, ...EXTRA];
     for (let i = 0; i < 1000; i++) {
       const id = all[r(all.length)];
-      [() => d.delete(id), () => d.save(id, r(2) ? r(165) : null), () => d.recover(id), () => d.undo(), () => d.clearFreed(), () => d.setType(r(2) ? 'ssd' : 'disk')][r(6)]();
+      [() => d.delete(id), () => d.save(id, r(2) ? r(165) : null), () => d.recover(id), () => d.clearFreed(), () => d.setType(r(2) ? 'ssd' : 'disk')][r(5)]();
       sound(d);
     }
   }

@@ -88,11 +88,8 @@ function say() {
     text: `${newer.map(fileName).join(' and ')} went where the deleted photo used to be, so only ${word(left)} of its twelve squares can still be read.`,
     why: why('The computer had marked those squares as free, so it used them without a warning. Whatever they held before has been replaced.') };
   return now.some((d) => !d)
-    ? { title: 'The drive cleared it by itself', text: 'It wiped the freed squares without waiting for a new file.', main: recover, why: why('Windows told the drive which squares were free. To see the difference, choose HDD at the top, press Undo and delete the photo again.', 'What if it was a hard disk?') }
+    ? { title: 'The drive cleared it by itself', text: 'It wiped the freed squares without waiting for a new file.', main: recover, why: why('Windows told the drive which squares were free. To see the difference, choose HDD at the top and delete another photo.', 'What if it was a hard disk?') }
     : { title: 'Nothing is left of the photo', text: 'The photos you saved overwrote all twelve of its squares.', main: recover, why: why('Saving over a square once is enough to replace what a hard disk kept there.') };
-}
-function tools(v) {
-  return `${v.main}${play.drive.past.length ? quiet('undo', 'Undo') : ''}`;
 }
 function colourKey() {
   const { drive, id, latest } = play;
@@ -114,7 +111,7 @@ function draw({ did, animate = true, seconds = animate ? 1.3 : 0 } = {}) {
   lastTitle = v.title; lastText = v.text;
   $('#pick').innerHTML = Object.values(d.state.files).map((x) => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${fileName(x.id)}${x.status === 'saved' ? '' : ', deleted'}</option>`).join('');
   $('#left').innerHTML = found ? '' : pieces(d.read(id), id);
-  $('.tools').innerHTML = tools(v); if (held) $('.tools button').focus({ preventScroll: true });
+  $('.tools').innerHTML = v.main; if (held) $('.tools button').focus({ preventScroll: true });
   $('#key').innerHTML = colourKey();
   document.querySelectorAll('[data-photo]').forEach((b) => b.setAttribute('aria-disabled', d.status(b.dataset.photo) === 'saved'));
   document.querySelectorAll('#views [name="view"]').forEach((x) => { x.checked = !found && x.value === play.view; });
@@ -153,7 +150,6 @@ function act(name) {
   const { drive: d, id } = play; hush(); Object.assign(play, { found: null, linked: null }); let count;
   if (name === 'delete') { d.delete(id); clearSoon(); }
   if (name === 'recover') { const squares = [...d.file(id).squares]; play.found = { ...d.recover(id), squares }; ({ count } = play.found); }
-  if (name === 'undo') { d.undo(); if (!d.file(play.latest)) play.latest = null; if (!d.file(id)) play.id = 'coast'; clearSoon(); }
   finish(name, count);
 }
 function save(id, near = null) {
